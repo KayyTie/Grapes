@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Spacial | A Cosmic Experience</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#c00043",
+                        "inverse-primary": "#00696f",
+                        "surface-dim": "#05070a",
+                        "secondary-container": "#7000ff",
+                        "on-tertiary-fixed": "#400011",
+                        "on-error": "#690005",
+                        "primary-fixed": "#74f5ff",
+                        "surface-container-highest": "#11141b",
+                        "on-secondary": "#3c0090",
+                        "surface": "#05070a",
+                        "on-secondary-fixed-variant": "#5700c9",
+                        "surface-container-lowest": "#020305",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "primary-container": "#00f2ff",
+                        "outline-variant": "#2a393b",
+                        "surface-variant": "#11141b",
+                        "on-surface-variant": "#b9cacb",
+                        "on-error-container": "#ffdad6",
+                        "outline": "#849495",
+                        "inverse-on-surface": "#e1e1f0",
+                        "secondary": "#d1bcff",
+                        "surface-container": "#0c0e14",
+                        "surface-container-low": "#080a0f",
+                        "surface-bright": "#1a1d25",
+                        "on-primary-fixed-variant": "#004f54",
+                        "tertiary-fixed-dim": "#ffb2ba",
+                        "on-tertiary": "#670020",
+                        "on-secondary-fixed": "#23005b",
+                        "tertiary": "#fff5f5",
+                        "primary-fixed-dim": "#00dbe7",
+                        "on-primary-fixed": "#002022",
+                        "on-primary-container": "#006a71",
+                        "on-background": "#e1e1f0",
+                        "on-primary": "#00363a",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#ddcdff",
+                        "primary": "#e1fdff",
+                        "tertiary-fixed": "#ffd9dc",
+                        "tertiary-container": "#ffcfd3",
+                        "surface-tint": "#00dbe7",
+                        "inverse-surface": "#e1e1f0",
+                        "background": "#05070a",
+                        "on-surface": "#e1e1f0",
+                        "surface-container-high": "#151821",
+                        "on-tertiary-fixed-variant": "#910031"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin": "48px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "display-xl": ["Space Grotesk"],
+                        "body-base": ["Space Grotesk"],
+                        "data-mono": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-xl": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-base": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "1.5", "letterSpacing": "0.1em", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body
+    class="text-on-surface font-body-base bg-background selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- System Initialization Loader -->
+    <div id="boot-loader">
+        <h2 class="text-cyan-400 font-data-mono text-2xl tracking-[0.5em] animate-pulse">INITIALIZING SYSTEM...</h2>
+    </div>
+
+    <!-- Black Hole Background -->
+    <div id="blackhole-bg">
+        <div id="blackhole-canvas"></div>
+    </div>
+
+    <!-- TopNavBar Shell -->
+    <header id="main-header"
+        class="fixed top-0 w-full grid grid-cols-[1fr_auto_1fr] items-center px-8 h-16 max-w-[1440px] left-1/2 -translate-x-1/2 z-50 transition-all duration-1000">
+        <div class="flex items-center">
+            <span
+                class="text-2xl font-black tracking-tighter text-cyan-400 drop-shadow-[0_0_8px_rgba(0,242,255,0.5)]">SPACIAL</span>
+        </div>
+        <nav class="hidden md:flex gap-6 justify-center">
+            <a class="font-space-grotesk uppercase tracking-widest text-xs font-bold text-slate-400 hover:text-cyan-200 hover:bg-white/5 transition-all duration-300 hover:tracking-[0.2em] py-1"
+                href="#">Earth 616</a>
+            <a class="font-space-grotesk uppercase tracking-widest text-xs font-bold text-slate-400 hover:text-cyan-200 hover:bg-white/5 transition-all duration-300 hover:tracking-[0.2em] py-1"
+                href="#">Asteroids</a>
+            <a class="font-space-grotesk uppercase tracking-widest text-xs font-bold text-slate-400 hover:text-cyan-200 hover:bg-white/5 transition-all duration-300 hover:tracking-[0.2em] py-1"
+                href="#">Solar System</a>
+            <a class="font-space-grotesk uppercase tracking-widest text-xs font-bold text-slate-400 hover:text-cyan-200 hover:bg-white/5 transition-all duration-300 hover:tracking-[0.2em] py-1"
+                href="#">Space Missions</a>
+            <a class="font-space-grotesk uppercase tracking-widest text-xs font-bold text-slate-400 hover:text-cyan-200 hover:bg-white/5 transition-all duration-300 hover:tracking-[0.2em] py-1"
+                href="#">Explore Beyond</a>
+        </nav>
+        <div class="flex items-center gap-4 justify-self-end">
+            <button id="zen-mode-btn"
+                class="font-space-grotesk uppercase tracking-widest text-xs font-bold bg-primary-container text-on-primary-container px-4 py-2 hover:bg-white/10 hover:text-cyan-400 transition-all active:scale-95">ZEN
+                MODE</button>
+            <span id="settings-btn"
+                class="material-symbols-outlined text-cyan-400 cursor-pointer hover:bg-white/5 p-2 rounded-full transition-all">settings</span>
+            <span
+                class="material-symbols-outlined text-cyan-400 cursor-pointer hover:bg-white/5 p-2 rounded-full transition-all">account_circle</span>
+        </div>
+    </header>
+
+    <!-- SideNavBar Shell -->
+    <aside id="main-sidebar"
+        class="side-navbar fixed left-0 top-16 h-[calc(100vh-64px)] flex flex-col justify-center py-8 z-40 bg-black/40 backdrop-blur-2xl border-r border-white/5 shadow-2xl">
+
+
+
+        <nav class="flex flex-col">
+            <a class="flex items-center gap-4 text-cyan-400 bg-cyan-400/5 border-r-2 border-cyan-400 py-3 px-6 font-space-grotesk text-sm tracking-tight active:translate-x-1 transition-transform"
+                href="#">
+                <span class="material-symbols-outlined shrink-0">dashboard</span>
+                <span class="nav-label">Home</span>
+            </a>
+            <a class="flex items-center gap-4 text-slate-500 py-3 px-6 font-space-grotesk text-sm tracking-tight hover:bg-white/5 hover:text-cyan-300 transition-colors duration-200 active:translate-x-1"
+                href="#Satellite">
+                <span class="material-symbols-outlined shrink-0">satellite_alt</span>
+                <span class="nav-label">Satellites</span>
+            </a>
+            <a class="flex items-center gap-4 text-slate-500 py-3 px-6 font-space-grotesk text-sm tracking-tight hover:bg-white/5 hover:text-cyan-300 transition-colors duration-200 active:translate-x-1"
+                href="#Weather">
+                <span class="material-symbols-outlined shrink-0">thunderstorm</span>
+                <span class="nav-label">Weather</span>
+            </a>
+            <a class="flex items-center gap-4 text-slate-500 py-3 px-6 font-space-grotesk text-sm tracking-tight hover:bg-white/5 hover:text-cyan-300 transition-colors duration-200 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined shrink-0">query_stats</span>
+                <span class="nav-label">Telemetry</span>
+            </a>
+            <a class="flex items-center gap-4 text-slate-500 py-3 px-6 font-space-grotesk text-sm tracking-tight hover:bg-white/5 hover:text-cyan-300 transition-colors duration-200 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined shrink-0">database</span>
+                <span class="nav-label">Data</span>
+            </a>
+            <a class="flex items-center gap-4 text-slate-500 py-3 px-6 font-space-grotesk text-sm tracking-tight hover:bg-white/5 hover:text-cyan-300 transition-colors duration-200 active:translate-x-1"
+                href="#">
+                <span class="material-symbols-outlined shrink-0">info</span>
+                <span class="nav-label">About</span>
+            </a>
+        </nav>
+        <div class="mt-8 border-t border-white/5 pt-4">
+            <a class="flex items-center gap-4 text-slate-500 py-2 px-6 font-space-grotesk text-xs uppercase tracking-widest hover:text-cyan-300 transition-all"
+                href="#">
+                <span class="material-symbols-outlined text-lg shrink-0">help</span>
+                <span class="nav-label">Support</span>
+            </a>
+            <a class="flex items-center gap-4 text-slate-500 py-2 px-6 font-space-grotesk text-xs uppercase tracking-widest hover:text-cyan-300 transition-all"
+                href="#">
+                <span class="material-symbols-outlined text-lg shrink-0">terminal</span>
+                <span class="nav-label">Logs</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="text-center flex flex-col items-center logo-group">
+            <span class="text-cyan-400 font-data-mono text-data-mono uppercase tracking-[0.5em] mb-4">Interstellar
+                Gateway v4.2</span>
+            <h1 class="font-display-xl text-display-xl text-white mb-8">BEYOND THE EVENT HORIZON</h1>
+            <p class="max-w-2xl text-on-surface-variant font-body-base text-body-base mx-auto mb-12">
+                Operating at the edge of observable reality. Access real-time telemetry from deep-space probes and
+                astronomical data points mapped across the celestial grid.
+        </div>
+
+        <div class="scroll-arrow pointer-events-auto absolute bottom-12 left-1/2 -translate-x-1/2 text-white"
+            id="scroll-arrow">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="px-gutter max-w-[1440px]">
+        <!-- Spacer to push content below the fixed hero section -->
+        <div class="hero-spacer"></div>
+
+        <!-- Wrapped rest in content-section -->
+        <div class="content-section">
+            <!-- APOD Section -->
+            <section class="mb-margin grid grid-cols-12 gap-gutter scroll-mt-24" id="apod-section">
+                <div class="col-span-12 glass-panel p-gutter relative overflow-hidden group">
+                    <div class="absolute top-4 left-4 font-data-mono text-[10px] text-cyan-400/40 uppercase">ID:
+                        APOD-2024-X4</div>
+                    <div class="flex flex-col lg:flex-row gap-8 items-center">
+                        <div class="w-full lg:w-3/5 aspect-video overflow-hidden border border-cyan-400/20 relative">
+                            <img alt="Deep space nebula"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2D-ibOCNv7PipruSpw5gverOdmeRRG4oL7GkxBs97HTSiDRXjklM19ejZ5_hcNnS5AK8DUiq9tt2SUtLCpRW9k2_5TDor-uSp6R7EUhF9bufB1WRuqPbddnDxYJP05VdS0JY0jadL7XG9zh6Rt2gLIrcMPkIfqwTNgkLpSvSzBihc6EjIKaHbXsQse2jzPLxAR79my5sKVrsRFdvFX0JogfF58aNbsrn0tjJT24xVdaYNYLMx4SUpeQYjT9KSXjbN0lnJMC546g" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        </div>
+                        <div class="w-full lg:w-2/5 space-y-6">
+                            <span class="text-cyan-400 font-data-mono text-lg uppercase tracking-widest">Astronomy
+                                Picture of the Day</span>
+                            <h2 class="font-headline-md text-headline-md text-white">THE PILLARS OF ETERNITY</h2>
+                            <p class="text-on-surface-variant text-sm leading-relaxed">
+                                A majestic composite image captured by the deep-space array, showing a newborn star
+                                cluster emerging from dense hydrogen clouds. These formations span over 5 light years,
+                                acting as cosmic nurseries for future planetary systems.
+                            </p>
+                            <div class="flex gap-4">
+                                <button
+                                    class="bg-primary-container text-on-primary-container px-6 py-3 font-space-grotesk text-xs font-bold uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">EXPORT
+                                    HIGH-RES</button>
+                                <button
+                                    class="border border-cyan-400/50 text-cyan-400 bg-cyan-400/5 px-6 py-3 font-space-grotesk text-xs font-bold uppercase tracking-widest hover:bg-cyan-400/10 transition-all">METADATA</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 right-0 p-2 flex gap-1 opacity-40">
+                        <span class="w-1 h-4 bg-cyan-400"></span>
+                        <span class="w-1 h-2 bg-cyan-400"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Satellite Explorer Section -->
+            <section class="mb-margin scroll-mt-24" id="Satellite">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-white uppercase tracking-tighter">Satellite
+                            Explorer</h3>
+                        <p class="text-slate-500 text-xs uppercase tracking-widest font-bold">Orbital Asset Registry
+                            &amp; Tracking</p>
+                    </div>
+                    <div class="w-full md:w-96 relative">
+                        <input
+                            class="w-full bg-white/5 border border-cyan-400/20 text-cyan-400 font-data-mono text-xs uppercase p-4 pl-12 rounded-none focus:ring-1 focus:ring-cyan-400 transition-all outline-none placeholder:text-white/20"
+                            placeholder="SEARCH SATELLITE ID OR NAME..." type="text" />
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400/50">search</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div
+                        class="glass-panel p-6 border-l-2 border-l-cyan-400 hover:bg-cyan-400/5 transition-all cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-data-mono text-cyan-400/60 uppercase">NORAD #25544</span>
+                            <span class="w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.5)]"></span>
+                        </div>
+                        <h4 class="text-white font-bold tracking-tight mb-1">ISS (ZARYA)</h4>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-4">Low Earth Orbit</p>
+                        <div class="flex justify-between items-center text-[10px] font-data-mono">
+                            <span class="text-white/40">ALT: 408 KM</span>
+                            <span
+                                class="text-cyan-400 group-hover:translate-x-1 transition-transform material-symbols-outlined text-sm">arrow_forward</span>
+                        </div>
+                    </div>
+                    <div
+                        class="glass-panel p-6 border-l-2 border-l-cyan-400/30 hover:bg-cyan-400/5 transition-all cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-data-mono text-cyan-400/60 uppercase">NORAD #20580</span>
+                            <span class="w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.5)]"></span>
+                        </div>
+                        <h4 class="text-white font-bold tracking-tight mb-1">HUBBLE SPACE TELESCOPE</h4>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-4">Low Earth Orbit</p>
+                        <div class="flex justify-between items-center text-[10px] font-data-mono">
+                            <span class="text-white/40">ALT: 540 KM</span>
+                            <span
+                                class="text-cyan-400 group-hover:translate-x-1 transition-transform material-symbols-outlined text-sm">arrow_forward</span>
+                        </div>
+                    </div>
+                    <div
+                        class="glass-panel p-6 border-l-2 border-l-cyan-400/30 hover:bg-cyan-400/5 transition-all cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-data-mono text-cyan-400/60 uppercase">NORAD #43013</span>
+                            <span
+                                class="w-2 h-2 bg-yellow-500 rounded-full shadow-[0_0_8px_rgba(234,179,8,0.5)]"></span>
+                        </div>
+                        <h4 class="text-white font-bold tracking-tight mb-1">NOAA 20</h4>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-4">Sun-Synchronous</p>
+                        <div class="flex justify-between items-center text-[10px] font-data-mono">
+                            <span class="text-white/40">ALT: 824 KM</span>
+                            <span
+                                class="text-cyan-400 group-hover:translate-x-1 transition-transform material-symbols-outlined text-sm">arrow_forward</span>
+                        </div>
+                    </div>
+                    <div
+                        class="glass-panel p-6 border-l-2 border-l-cyan-400/30 hover:bg-cyan-400/5 transition-all cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-data-mono text-cyan-400/60 uppercase">NORAD #50463</span>
+                            <span class="w-2 h-2 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.5)]"></span>
+                        </div>
+                        <h4 class="text-white font-bold tracking-tight mb-1">JWST</h4>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest mb-4">L2 Point</p>
+                        <div class="flex justify-between items-center text-[10px] font-data-mono">
+                            <span class="text-white/40">ALT: 1.5M KM</span>
+                            <span
+                                class="text-cyan-400 group-hover:translate-x-1 transition-transform material-symbols-outlined text-sm">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Space Weather Section -->
+            <section class="mb-margin scroll-mt-24" id="Weather">
+                <div class="mb-8">
+                    <h3 class="font-headline-md text-headline-md text-white uppercase tracking-tighter">Space Weather
+                        (DONKI)</h3>
+                    <p class="text-slate-500 text-xs uppercase tracking-widest font-bold">Database of Notifications,
+                        Knowledge, and Information</p>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter">
+                    <div class="col-span-12 lg:col-span-3 space-y-6">
+                        <div class="glass-panel p-6 space-y-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="material-symbols-outlined text-cyan-400 text-sm">filter_list</span>
+                                <span
+                                    class="text-[10px] text-cyan-400 font-bold uppercase tracking-widest">Filters</span>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] text-white/40 uppercase font-data-mono">Start Date</label>
+                                <input
+                                    class="w-full bg-black/40 border border-cyan-400/20 text-white font-data-mono text-xs p-2 rounded-none outline-none focus:border-cyan-400"
+                                    type="date" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] text-white/40 uppercase font-data-mono">End Date</label>
+                                <input
+                                    class="w-full bg-black/40 border border-cyan-400/20 text-white font-data-mono text-xs p-2 rounded-none outline-none focus:border-cyan-400"
+                                    type="date" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] text-white/40 uppercase font-data-mono">Min Speed
+                                    (km/s)</label>
+                                <input
+                                    class="w-full bg-black/40 border border-cyan-400/20 text-white font-data-mono text-xs p-2 rounded-none outline-none focus:border-cyan-400"
+                                    type="number" value="500" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] text-white/40 uppercase font-data-mono">Angle (deg)</label>
+                                <input
+                                    class="w-full bg-black/40 border border-cyan-400/20 text-white font-data-mono text-xs p-2 rounded-none outline-none focus:border-cyan-400"
+                                    type="number" value="30" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] text-white/40 uppercase font-data-mono">Catalog</label>
+                                <select
+                                    class="w-full bg-black/40 border border-cyan-400/20 text-white font-data-mono text-xs p-2 rounded-none outline-none focus:border-cyan-400">
+                                    <option>ALL CATALOGS</option>
+                                    <option>SWRC_CATALOG</option>
+                                    <option>JPL_SENTRY</option>
+                                </select>
+                            </div>
+                            <button
+                                class="w-full mt-4 bg-cyan-400 text-slate-950 py-3 font-space-grotesk text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all">REFRESH
+                                DATA</button>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-9 glass-panel p-0 overflow-hidden">
+                        <div class="bg-cyan-400/5 p-4 border-b border-cyan-400/20 flex justify-between items-center">
+                            <span class="text-[10px] text-cyan-400 font-bold uppercase tracking-widest">Active Solar
+                                Events</span>
+                            <span class="text-[10px] text-white/40 font-data-mono">SHOWING 24 RECORDS</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr
+                                        class="font-data-mono text-[10px] text-slate-500 uppercase tracking-widest border-b border-cyan-400/10">
+                                        <th class="p-4">Event ID</th>
+                                        <th class="p-4">Type</th>
+                                        <th class="p-4">Impact Time</th>
+                                        <th class="p-4">Speed</th>
+                                        <th class="p-4">Half Angle</th>
+                                        <th class="p-4">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-data-mono text-xs text-white/70">
+                                    <tr class="border-b border-white/5 hover:bg-cyan-400/5 transition-colors">
+                                        <td class="p-4 font-bold text-white">#CME-2024-12A</td>
+                                        <td class="p-4"><span
+                                                class="px-2 py-0.5 border border-orange-500/30 text-orange-400 rounded-sm text-[9px]">CME</span>
+                                        </td>
+                                        <td class="p-4 text-white/40">2024-12-14 08:30Z</td>
+                                        <td class="p-4">1,240 KM/S</td>
+                                        <td class="p-4">42°</td>
+                                        <td class="p-4"><span class="text-cyan-400 flex items-center gap-1"><span
+                                                    class="w-1 h-1 bg-cyan-400 rounded-full animate-ping"></span>
+                                                TRACKING</span></td>
+                                    </tr>
+                                    <tr class="border-b border-white/5 hover:bg-cyan-400/5 transition-colors">
+                                        <td class="p-4 font-bold text-white">#FLR-2024-042</td>
+                                        <td class="p-4"><span
+                                                class="px-2 py-0.5 border border-red-500/30 text-red-400 rounded-sm text-[9px]">FLARE</span>
+                                        </td>
+                                        <td class="p-4 text-white/40">2024-12-13 22:15Z</td>
+                                        <td class="p-4">C-CLASS</td>
+                                        <td class="p-4">N/A</td>
+                                        <td class="p-4 text-slate-500">COMPLETED</td>
+                                    </tr>
+                                    <tr class="border-b border-white/5 hover:bg-cyan-400/5 transition-colors">
+                                        <td class="p-4 font-bold text-white">#IPS-2024-019</td>
+                                        <td class="p-4"><span
+                                                class="px-2 py-0.5 border border-blue-500/30 text-blue-400 rounded-sm text-[9px]">IPS</span>
+                                        </td>
+                                        <td class="p-4 text-white/40">2024-12-12 14:00Z</td>
+                                        <td class="p-4">890 KM/S</td>
+                                        <td class="p-4">15°</td>
+                                        <td class="p-4 text-slate-500">COMPLETED</td>
+                                    </tr>
+                                    <tr class="hover:bg-cyan-400/5 transition-colors">
+                                        <td class="p-4 font-bold text-white">#SEP-2024-882</td>
+                                        <td class="p-4"><span
+                                                class="px-2 py-0.5 border border-purple-500/30 text-purple-400 rounded-sm text-[9px]">SEP</span>
+                                        </td>
+                                        <td class="p-4 text-white/40">2024-12-11 04:12Z</td>
+                                        <td class="p-4">VARIES</td>
+                                        <td class="p-4">N/A</td>
+                                        <td class="p-4 text-slate-500">ARCHIVED</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Asteroids Tracker Section -->
+            <section class="mb-margin scroll-mt-24" id="Asteroids">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-white uppercase tracking-tighter">Asteroids
+                            Tracker</h3>
+                        <p class="text-slate-500 text-xs uppercase tracking-widest font-bold">Near-Earth Object
+                            Identification System</p>
+                    </div>
+                    <div class="relative">
+                        <select
+                            class="bg-black/40 border border-cyan-400/20 text-cyan-400 font-data-mono text-xs uppercase p-3 rounded-none focus:ring-1 focus:ring-cyan-400 transition-all outline-none">
+                            <option>NEAR EARTH &lt; 1.5 AU</option>
+                            <option>DEEP SPACE &gt; 5.0 AU</option>
+                            <option>DANGER ZONE &lt; 0.05 AU</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter">
+                    <div class="col-span-12 lg:col-span-5 glass-panel p-6 flex flex-col">
+                        <div class="flex justify-between mb-8">
+                            <span class="text-xs text-white/40 font-data-mono uppercase">Distance Distribution</span>
+                            <div class="flex gap-2">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+                                <span class="text-[10px] text-cyan-400 font-bold uppercase">Live Feed</span>
+                            </div>
+                        </div>
+                        <div class="flex-grow flex items-end justify-between gap-4 px-4 h-48 mb-6">
+                            <div class="w-full bg-cyan-400/20 h-[40%] relative group">
+                                <div
+                                    class="absolute inset-x-0 bottom-0 bg-cyan-400 h-full origin-bottom group-hover:brightness-150 transition-all">
+                                </div>
+                            </div>
+                            <div class="w-full bg-cyan-400/20 h-[65%] relative group">
+                                <div
+                                    class="absolute inset-x-0 bottom-0 bg-cyan-400 h-full origin-bottom group-hover:brightness-150 transition-all">
+                                </div>
+                            </div>
+                            <div class="w-full bg-cyan-400/20 h-[90%] relative group">
+                                <div
+                                    class="absolute inset-x-0 bottom-0 bg-cyan-400 h-full origin-bottom group-hover:brightness-150 transition-all">
+                                </div>
+                            </div>
+                            <div class="w-full bg-cyan-400/20 h-[30%] relative group">
+                                <div
+                                    class="absolute inset-x-0 bottom-0 bg-cyan-400 h-full origin-bottom group-hover:brightness-150 transition-all">
+                                </div>
+                            </div>
+                            <div class="w-full bg-cyan-400/20 h-[55%] relative group">
+                                <div
+                                    class="absolute inset-x-0 bottom-0 bg-cyan-400 h-full origin-bottom group-hover:brightness-150 transition-all">
+                                </div>
+                            </div>
+                            <div class="w-full bg-cyan-400/20 h-[75%] relative group">
+                                <div
+                                    class="absolute inset-x-0 bottom-0 bg-cyan-400 h-full origin-bottom group-hover:brightness-150 transition-all">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between font-data-mono text-[10px] text-white/30 px-2 uppercase">
+                            <span>0.1AU</span>
+                            <span>0.5AU</span>
+                            <span>1.0AU</span>
+                            <span>1.5AU</span>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-7 glass-panel p-0 overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-cyan-400/5">
+                                <tr class="font-data-mono text-[10px] text-cyan-400 uppercase tracking-widest">
+                                    <th class="p-6 font-bold">Object ID</th>
+                                    <th class="p-6 font-bold">Approach Date</th>
+                                    <th class="p-6 font-bold">Velocity</th>
+                                    <th class="p-6 font-bold">Risk Level</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-data-mono text-xs text-white/70">
+                                <tr class="border-b border-white/5 hover:bg-cyan-400/5 transition-colors">
+                                    <td class="p-6 font-bold text-white">#NEO-8219-B</td>
+                                    <td class="p-6">DEC 14, 2024</td>
+                                    <td class="p-6">42,500 KM/H</td>
+                                    <td class="p-6"><span
+                                            class="px-2 py-1 bg-green-500/20 text-green-400 rounded-sm">MINIMAL</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-white/5 hover:bg-cyan-400/5 transition-colors">
+                                    <td class="p-6 font-bold text-white">#NEO-0042-Z</td>
+                                    <td class="p-6">JAN 02, 2025</td>
+                                    <td class="p-6">58,120 KM/H</td>
+                                    <td class="p-6"><span
+                                            class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded-sm">MONITOR</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-white/5 hover:bg-cyan-400/5 transition-colors">
+                                    <td class="p-6 font-bold text-white">#NEO-7731-K</td>
+                                    <td class="p-6">JAN 18, 2025</td>
+                                    <td class="p-6">31,040 KM/H</td>
+                                    <td class="p-6"><span
+                                            class="px-2 py-1 bg-green-500/20 text-green-400 rounded-sm">MINIMAL</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-cyan-400/5 transition-colors">
+                                    <td class="p-6 font-bold text-white">#NEO-9912-F</td>
+                                    <td class="p-6">FEB 05, 2025</td>
+                                    <td class="p-6">92,400 KM/H</td>
+                                    <td class="p-6"><span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-sm">HIGH
+                                            FREQ</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="pb-margin pt-gutter flex justify-between items-center opacity-30 pointer-events-none">
+                <div class="font-data-mono text-[10px] space-y-1">
+                    <div>SYSTEM STATUS: NOMINAL</div>
+                    <div>LATENCY: 4.2ms</div>
+                </div>
+                <div class="h-[1px] flex-grow mx-8 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent">
+                </div>
+                <div class="font-data-mono text-[10px] space-y-1 text-right">
+                    <div>ENCRYPTION: AES-XTS-512</div>
+                    <div>TERMINAL: 0x88F22A</div>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Contextual Decorative Elements -->
+    <div class="fixed top-24 right-8 pointer-events-none z-0">
+        <div class="flex flex-col gap-4 opacity-10">
+            <div class="w-32 h-1 bg-cyan-400"></div>
+            <div class="w-24 h-1 bg-cyan-400 ml-8"></div>
+            <div class="w-40 h-1 bg-cyan-400"></div>
+        </div>
+    </div>
+
+    <!-- Zen Mode Quote -->
+    <div class="zen-quote fixed bottom-12 inset-x-0 text-center pointer-events-none z-50 transition-opacity duration-1000 opacity-0 font-space-grotesk text-white/60 tracking-[0.2em] text-base uppercase"
+        style="text-shadow: 0 0 10px rgba(0,0,0,0.8);">
+        "Black holes are stranger than anything dreamt up by science fiction writers."<br>
+        <span class="text-white/30 text-xs mt-2 block">— Stephen Hawking</span>
+    </div>
+
+    <!-- Settings hover-block backdrop -->
+    <div id="settings-backdrop"></div>
+
+    <!-- Settings HUD Dropdown -->
+    <div id="settings-popup" class="fixed top-16 right-4 z-[100] w-80 pointer-events-none opacity-0 translate-y-[-8px] transition-all duration-300 origin-top-right">
+        <div id="settings-panel" class="relative bg-slate-950/95 backdrop-blur-xl border border-cyan-500/40 shadow-[0_0_40px_rgba(0,242,255,0.15)] hud-notch pointer-events-auto">
+
+            <!-- Corner accent lines -->
+            <div class="absolute -top-[1px] -left-[1px] w-4 h-4 border-t-2 border-l-2 border-cyan-400"></div>
+            <div class="absolute -top-[1px] -right-[1px] w-4 h-4 border-t-2 border-r-2 border-cyan-400"></div>
+            <div class="absolute -bottom-[1px] -left-[1px] w-4 h-4 border-b-2 border-l-2 border-cyan-400"></div>
+            <div class="absolute -bottom-[1px] -right-[1px] w-4 h-4 border-b-2 border-r-2 border-cyan-400"></div>
+            <!-- Scanline overlay -->
+            <div class="absolute inset-0 settings-scanlines pointer-events-none z-0"></div>
+
+            <!-- Panel Header -->
+            <div class="relative z-10 flex items-center justify-between px-4 py-3 border-b border-cyan-900/60">
+                <div class="flex flex-col">
+                    <span class="text-cyan-400 font-data-mono text-[10px] uppercase tracking-[0.2em] font-bold">System_Override</span>
+                    <span class="text-cyan-900 font-mono text-[9px]">VER: 8.2.1_CONFIG</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 bg-cyan-400 animate-pulse shadow-[0_0_6px_rgba(0,242,255,0.8)]"></div>
+                    <button id="close-settings" class="text-cyan-400 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-base">close</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Content -->
+            <div class="relative z-10 p-4 space-y-4">
+
+                <!-- LUMINANCE MODE -->
+                <div class="bg-cyan-500/5 p-4 border-l-2 border-cyan-500">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-cyan-400 font-data-mono text-[10px] uppercase tracking-[0.15em] font-bold">LUMINANCE_MODE</span>
+                        <span class="text-cyan-700 font-mono text-[9px]" id="theme-status">[ ACTIVE: DARK ]</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-3">
+                        <div id="light-label" class="flex flex-col items-center gap-1 opacity-40 transition-opacity duration-300">
+                            <span class="material-symbols-outlined text-lg text-on-surface">light_mode</span>
+                            <span class="text-[8px] font-bold text-on-surface uppercase">Light</span>
+                        </div>
+                        <!-- Industrial Toggle -->
+                        <button id="theme-toggle-btn" class="w-16 h-8 bg-slate-900 border border-cyan-500/50 relative flex items-center px-1 transition-all duration-300">
+                            <div id="theme-knob" class="w-7 h-6 bg-cyan-400 shadow-[0_0_12px_rgba(0,242,255,0.6)] flex items-center justify-center transition-all duration-300 translate-x-7">
+                                <div class="w-0.5 h-3 bg-slate-950"></div>
+                            </div>
+                        </button>
+                        <div id="dark-label" class="flex flex-col items-center gap-1 text-cyan-400 transition-opacity duration-300">
+                            <span class="material-symbols-outlined text-lg">dark_mode</span>
+                            <span class="text-[8px] font-bold uppercase">Dark</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AUDIO FEEDBACK -->
+                <div class="p-4 border border-cyan-900/30 bg-slate-900/50">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-on-surface font-data-mono text-[10px] uppercase tracking-[0.15em] font-bold">Audio_Feedback</span>
+                        <span class="text-cyan-400 font-mono text-[9px]" id="volume-readout">VOL: 070%</span>
+                    </div>
+                    <!-- Battery bar segments -->
+                    <div id="volume-bar" class="flex gap-[2px] items-end h-8 cursor-pointer select-none">
+                        <!-- 12 segments generated by JS, heights stagger for waveform shape -->
+                    </div>
+                    <div class="flex justify-between mt-1">
+                        <span class="text-cyan-900 font-mono text-[8px]">00</span>
+                        <span class="text-cyan-900 font-mono text-[8px]">MAX</span>
+                    </div>
+                </div>
+
+                <!-- SYSTEM METRICS -->
+                <div class="grid grid-cols-2 gap-3 border-t border-cyan-900/50 pt-4">
+                    <div class="p-2 border border-cyan-900/20 bg-cyan-900/5">
+                        <span class="block text-[8px] font-mono text-cyan-700 mb-1">CPU_LOAD</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-cyan-400 font-data-mono">14</span>
+                            <span class="text-[10px] font-mono text-cyan-600">%</span>
+                        </div>
+                    </div>
+                    <div class="p-2 border border-cyan-900/20 bg-cyan-900/5">
+                        <span class="block text-[8px] font-mono text-cyan-700 mb-1">LATENCY</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-cyan-400 font-data-mono">04</span>
+                            <span class="text-[10px] font-mono text-cyan-600">MS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="relative z-10 px-4 py-3 border-t border-cyan-900/50">
+                <button class="w-full bg-cyan-400 text-slate-950 py-2 font-data-mono text-[10px] uppercase tracking-[0.2em] font-bold hud-notch hover:brightness-110 active:scale-95 transition-all">
+                    Initialize_Systems
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vertex shader for Black Hole raytracer -->
+    <script id="vertex-shader" type="x-shader/x-vertex">
+        void main() {
+            gl_Position = vec4( position, 1.0 );
+        }
+    </script>
+    <script src="blackhole/js-libs/jquery-2.1.4.min.js"></script>
+    <script src="blackhole/js-libs/three.min.js"></script>
+    <script src="blackhole/js-libs/OrbitControls.js"></script>
+    <script src="blackhole/js-libs/Detector.js"></script>
+    <script src="blackhole/js-libs/mustache.min.js"></script>
+    <script src="blackhole/three-js-monkey-patch.js"></script>
+    <script src="blackhole/js/app/core/observer.js"></script>
+    <script src="blackhole/js/app/core/shader.js"></script>
+    <script src="blackhole/js/app/scene/camera.js"></script>
+    <script src="blackhole/js/app/graphics/bloom.js"></script>
+    <script src="blackhole/js/app/ui/quality-presets.js"></script>
+    <script src="blackhole/js/app/core/renderer.js"></script>
+    <script src="blackhole/js/app/bootstrap.js"></script>
+    <script src="./script.js"></script>
+</body>
+
+</html>

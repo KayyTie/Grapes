@@ -1,0 +1,317 @@
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Transparent pointer-blocking backdrop when settings open */
+#settings-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    cursor: default;
+}
+#settings-backdrop.active {
+    display: block;
+}
+
+
+
+body {
+    background: #05070a;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml;utf8,<svg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='16' cy='16' r='2' fill='%2300f2ff'/><path d='M10 14 L10 10 L14 10' stroke='%2300f2ff' stroke-width='1.5'/><path d='M22 14 L22 10 L18 10' stroke='%2300f2ff' stroke-width='1.5'/><path d='M10 18 L10 22 L14 22' stroke='%2300f2ff' stroke-width='1.5'/><path d='M22 18 L22 22 L18 22' stroke='%2300f2ff' stroke-width='1.5'/></svg>") 16 16, crosshair;
+}
+
+a,
+button,
+.cursor-pointer,
+[role="button"],
+input {
+    cursor: url("data:image/svg+xml;utf8,<svg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'><circle cx='16' cy='16' r='3' fill='%23ffffff'/><circle cx='16' cy='16' r='10' stroke='%2300f2ff' stroke-width='1.5' stroke-dasharray='4 4'/><path d='M16 2 L16 6' stroke='%2300f2ff' stroke-width='1.5'/><path d='M16 26 L16 30' stroke='%2300f2ff' stroke-width='1.5'/><path d='M2 16 L6 16' stroke='%2300f2ff' stroke-width='1.5'/><path d='M26 16 L30 16' stroke='%2300f2ff' stroke-width='1.5'/></svg>") 16 16, pointer !important;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    position: relative;
+}
+
+.glass-panel::before,
+.glass-panel::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(0, 242, 255, 0.5);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.glass-panel::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+}
+
+.glass-panel::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+}
+
+.hud-border {
+    border-image: linear-gradient(to bottom right, rgba(0, 242, 255, 0.3), rgba(0, 242, 255, 0.05)) 1;
+}
+
+.scroll-indicator::after {
+    content: '';
+    width: 2px;
+    height: 40px;
+    background: linear-gradient(to bottom, #00f2ff, transparent);
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* --- SPACIAL CUSTOM MECHANICS --- */
+#blackhole-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #000;
+}
+
+#blackhole-canvas {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+    width: 100%;
+    height: 100%;
+}
+
+#blackhole-canvas.loaded {
+    opacity: 1;
+}
+
+#blackhole-canvas canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none;
+}
+
+#boot-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.2s ease-out;
+}
+
+#boot-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Hero section: in normal document flow, full viewport height */
+.hero-section {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* No spacer needed anymore - hero is in normal flow */
+.hero-spacer {
+    width: 100%;
+    height: 20vh;
+}
+
+/* Side Navigation: Minimizable and Hidden on Landing */
+.side-navbar {
+    width: 80px;
+    /* Minimized width */
+    transition: width 0.3s ease-in-out,
+        opacity 0.5s ease-out,
+        transform 0.5s ease-out;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-40px);
+}
+
+/* Center icons perfectly within the 80px width */
+.side-navbar a,
+.side-navbar>div.px-6 {
+    padding-left: 28px !important;
+}
+
+.side-navbar.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.side-navbar:hover {
+    width: 256px;
+    /* Expanded width */
+}
+
+.side-navbar .nav-label {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    pointer-events: none;
+}
+
+.side-navbar:hover .nav-label {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    transition-delay: 0.15s;
+}
+
+/* Adjust main content margin to match minimized sidebar */
+main {
+    margin-left: 80px !important;
+    transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Optional: If you want the content to stay pushed when sidebar expands */
+/* body:has(.side-navbar:hover) main { margin-left: 256px !important; } */
+/* But usually, it's better if the sidebar just overlays the content or stays consistent. 
+   Let's keep it at 80px so the sidebar overlays on expansion for a more 'HUD' feel. */
+
+/* Zen Mode state: fade out all UI */
+body.zen-active {
+    overflow: hidden !important;
+    /* Disable scrolling altogether */
+}
+
+body.zen-active .hero-section,
+body.zen-active header,
+body.zen-active .side-navbar,
+body.zen-active main,
+body.zen-active .boot-loader {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+body.zen-active .zen-quote {
+    opacity: 1 !important;
+    transition-delay: 1.5s;
+    /* Wait for UI to fade out before showing quote */
+}
+
+header,
+.hero-section,
+.side-navbar,
+main {
+    transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-section {
+    mix-blend-mode: difference;
+}
+
+/* Content section: always in the normal flow */
+.content-section {
+    opacity: 1;
+    transform: none;
+}
+
+/* Scroll arrow SVG */
+.scroll-arrow {
+    cursor: pointer;
+    pointer-events: auto;
+    animation: arrowBob 2s ease-in-out infinite;
+}
+
+.scroll-arrow svg {
+    stroke: #ffffff;
+    transition: stroke 0.3s;
+}
+
+.scroll-arrow:hover svg {
+    stroke: #00f2ff;
+}
+
+@keyframes arrowBob {
+
+    0%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, 8px);
+    }
+}
+
+/* Hide webgl artifacts */
+.dg.ac,
+.dg.main,
+.info,
+.link-bar,
+#hint-text,
+#loader {
+    display: none !important;
+}
+
+/* Light Mode Filter */
+html.light-mode {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+html.light-mode img,
+html.light-mode canvas,
+html.light-mode video,
+html.light-mode .scroll-arrow svg,
+html.light-mode .glass-panel::before,
+html.light-mode .glass-panel::after,
+html.light-mode .zen-quote,
+html.light-mode .side-navbar .material-symbols-outlined,
+html.light-mode header .material-symbols-outlined {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* HUD Dropdown Styles */
+.hud-notch {
+    clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+}
+
+.settings-scanlines {
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 3px,
+        rgba(0, 242, 255, 0.03) 3px,
+        rgba(0, 242, 255, 0.03) 4px
+    );
+    pointer-events: none;
+}
+
+/* Dropdown open state */
+#settings-popup.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
